@@ -1,0 +1,6 @@
+.env
+*.pyc
+__pycache__/
+pg_data/
+odoo_data/
+n8n_data/

@@ -1,0 +1,44 @@
+{
+  "name": "Demo - Webhook a Odoo 18 (Postventa)",
+  "nodes": [
+    {
+      "name": "Webhook Entrada",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "path": "postventa-ticket-demo",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "name": "Validar Payload",
+      "type": "n8n-nodes-base.if",
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.body.reference}}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crear Ticket en Odoo 18 (JSON-RPC)",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.ODOO_URL}}/jsonrpc",
+        "jsonParameters": true
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Entrada": {
+      "main": [[{"node": "Validar Payload", "type": "main", "index": 0}]]
+    },
+    "Validar Payload": {
+      "main": [[{"node": "Crear Ticket en Odoo 18 (JSON-RPC)", "type": "main", "index": 0}]]
+    }
+  }
+}
